@@ -1,6 +1,7 @@
 @import url("https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Poppins:wght@400;500;600;700;800&display=swap");
 
 :root {
+  --bs-secondary-bg: #fd54c5;
   --ink: #fff7fc;
   --ink-soft: #dfd1dc;
   --purple: #ff1685;
@@ -221,6 +222,7 @@ h3 {
 .nav-container {
   position: relative;
   display: flex;
+  width: 100%;
   align-items: center;
   justify-content: center;
 }

@@ -32,6 +32,7 @@
 
 .likes-page .tabs {
     display: flex;
+    justify-content: center;
     gap: .65rem;
     margin: 1.4rem 0;
     padding: .5rem;
@@ -44,6 +45,7 @@
 .likes-page .tab {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: .5rem;
     padding: .65rem 1rem;
     border: 0;

@@ -316,3 +316,22 @@
     color: #dfd1dc;
     background: rgba(38, 31, 36, .82);
 }
+
+/* Bio : texte et curseur clairement visibles sur le fond sombre. */
+.edit-page .profile-form textarea.form-control,
+.edit-page .profile-form textarea.form-control:focus {
+    color: #ff01c8 !important;
+    -webkit-text-fill-color: #fff;
+    caret-color: #fff;
+}
+
+.form-control:disabled {
+    background-color: #ff88e5;
+    color: #3b0039;
+    opacity: 1;
+}
+
+.edit-page .profile-form textarea.form-control::placeholder {
+    color: #dfd1dc;
+    opacity: 1;
+}
