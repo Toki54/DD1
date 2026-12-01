@@ -5,3 +5,171 @@
 /* Abonnements : surfaces noir prune, offres mises en lumière par le rose. */
 .account-status-card, .abo-hero, .features-card, .summary-card, .subscription-card { background: linear-gradient(132deg, rgba(38,33,37,.96), rgba(29,25,28,.93)); box-shadow: var(--shadow); }.status-title, .hero-title, .features-title, .summary-title, .plan-name { color: #fff; }.status-description, .hero-text, .plan-desc, .feature, .status-feature { color: #dfd1dc; }.status-badge.premium, .plan-badge { border: 1px solid #ff87c0; background: linear-gradient(135deg, #ff399b, #c9005d); box-shadow: 0 0 10px rgba(255,22,133,.25); }.status-badge.basic, .hero-badge { color: #fff; border-color: #ff83c0; background: rgba(255,22,133,.18); }.status-item, .status-feature, .feature { border-color: rgba(255,190,219,.42); background: rgba(50,40,47,.78); }.status-item span, .summary-label, .pay-note, .plan-price small { color: #cbb7c2; }.status-item strong, .summary-value { color: #fff; }
 .abo-hero::after { background: radial-gradient(ellipse, rgba(255,0,109,.84) 0 29%, rgba(255,106,179,.5) 30% 43%, transparent 53%); }.hero-title span, .plan-price, .summary-price { color: #ff75b8; text-shadow: 0 0 12px rgba(255,22,133,.28); }.subscription-card:hover, .subscription-card.selected { background: linear-gradient(135deg, rgba(81,34,61,.98), rgba(36,27,33,.98)); box-shadow: var(--shadow-raised); }.subscription-card.featured { border-color: #ff74b7; background: linear-gradient(135deg, rgba(91,29,63,.97), rgba(36,27,33,.97)); }.plan-btn { border: 1px solid #ff79ba; background: linear-gradient(135deg, #ff399b, #c9005d); box-shadow: 0 7px 14px rgba(255,22,133,.25); }
+
+/* Comparatif affiché avant les offres : Basic à gauche, Premium à droite. */
+.account-comparison {
+    margin-bottom: 1.25rem;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border: 2px solid var(--line-strong);
+    border-radius: var(--radius-lg);
+    background: linear-gradient(132deg, rgba(38,33,37,.96), rgba(29,25,28,.93));
+    box-shadow: var(--shadow);
+}
+
+.comparison-header {
+    margin-bottom: 1.25rem;
+    text-align: center;
+}
+
+.comparison-kicker,
+.comparison-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: .28rem .7rem;
+    border-radius: 99px;
+    font-size: .72rem;
+    font-weight: 800;
+}
+
+.comparison-kicker {
+    color: #fff;
+    border: 1px solid #ff83c0;
+    background: rgba(255,22,133,.18);
+}
+
+.comparison-header h2 {
+    margin: .6rem 0 .3rem;
+    color: #fff;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 800;
+    letter-spacing: -.045em;
+}
+
+.comparison-header p:last-child,
+.comparison-description {
+    margin: 0;
+    color: #dfd1dc;
+}
+
+.comparison-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.comparison-card {
+    padding: 1.25rem;
+    border: 1px solid rgba(255,190,219,.42);
+    border-radius: 1.2rem;
+    background: rgba(50,40,47,.78);
+}
+
+.comparison-card--premium {
+    border-color: #ff74b7;
+    background: linear-gradient(135deg, rgba(91,29,63,.97), rgba(36,27,33,.97));
+    box-shadow: 0 0 20px rgba(255,22,133,.18);
+}
+
+.comparison-card--basic .comparison-badge {
+    color: #fff;
+    border: 1px solid rgba(255,190,219,.5);
+    background: rgba(255,255,255,.09);
+}
+
+.comparison-card--premium .comparison-badge {
+    color: #fff;
+    border: 1px solid #ff87c0;
+    background: linear-gradient(135deg, #ff399b, #c9005d);
+}
+
+.comparison-card h3 {
+    margin: .75rem 0 .35rem;
+    color: #fff;
+    font-size: 1.25rem;
+    font-weight: 800;
+}
+
+.comparison-limits {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .65rem;
+    margin: 1rem 0;
+}
+
+.comparison-limits div {
+    padding: .7rem;
+    border: 1px solid rgba(255,190,219,.28);
+    border-radius: .8rem;
+    background: rgba(20,16,19,.28);
+}
+
+.comparison-limits span,
+.comparison-limits strong {
+    display: block;
+}
+
+.comparison-limits span {
+    color: #cbb7c2;
+    font-size: .7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.comparison-limits strong {
+    margin-top: .12rem;
+    color: #fff;
+    font-size: .92rem;
+}
+
+.comparison-features {
+    display: grid;
+    gap: .48rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: #dfd1dc;
+    font-size: .84rem;
+}
+
+.comparison-features li::before {
+    display: inline-block;
+    width: 1.35rem;
+    font-weight: 800;
+}
+
+.comparison-features .is-included::before {
+    content: "✓";
+    color: #9ae6b4;
+}
+
+.comparison-features .is-unavailable {
+    color: #b9a4ae;
+}
+
+.comparison-features .is-unavailable::before {
+    content: "×";
+    color: #ff8fc5;
+}
+
+/* Un seul ordre de lecture des formules : 5 €, 15 €, 30 €, 50 €, 80 €, 100 €. */
+.plans-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.main-plans,
+.secondary-plans {
+    display: contents;
+}
+
+@media (max-width: 950px) {
+    .plans-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 620px) {
+    .comparison-grid,
+    .plans-grid {
+        grid-template-columns: 1fr;
+    }
+}

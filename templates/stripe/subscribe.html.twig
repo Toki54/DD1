@@ -10,6 +10,54 @@
 
 
 <div class="abo-page">
+    <section class="account-comparison" aria-labelledby="account-comparison-title">
+        <header class="comparison-header">
+            <p class="comparison-kicker">Comparer les formules</p>
+            <h2 id="account-comparison-title">Basic ou Premium ?</h2>
+            <p>Choisis le niveau d’accès qui te convient.</p>
+        </header>
+
+        <div class="comparison-grid">
+            <article class="comparison-card comparison-card--basic">
+                <div class="comparison-badge">Compte Basic</div>
+                <h3>Découvrir le site gratuitement</h3>
+                <p class="comparison-description">Les essentiels pour commencer à faire des rencontres.</p>
+
+                <div class="comparison-limits">
+                    <div><span>Profils</span><strong>10 / jour</strong></div>
+                    <div><span>Messages</span><strong>5 / jour</strong></div>
+                </div>
+
+                <ul class="comparison-features">
+                    <li class="is-included">Voir des profils</li>
+                    <li class="is-included">Échanger quelques messages</li>
+                    <li class="is-unavailable">Likes illimités</li>
+                    <li class="is-unavailable">Photos non floutées</li>
+                    <li class="is-unavailable">Priorité dans les résultats</li>
+                </ul>
+            </article>
+
+            <article class="comparison-card comparison-card--premium">
+                <div class="comparison-badge">⭐ Compte Premium</div>
+                <h3>L’expérience complète</h3>
+                <p class="comparison-description">Toutes les fonctionnalités, sans limite.</p>
+
+                <div class="comparison-limits">
+                    <div><span>Profils</span><strong>Illimités</strong></div>
+                    <div><span>Messages</span><strong>Illimités</strong></div>
+                </div>
+
+                <ul class="comparison-features">
+                    <li class="is-included">Likes illimités</li>
+                    <li class="is-included">Toutes les photos visibles</li>
+                    <li class="is-included">Priorité dans les résultats</li>
+                    <li class="is-included">Badge Premium</li>
+                    <li class="is-included">Expérience complète</li>
+                </ul>
+            </article>
+        </div>
+    </section>
+
     <div class="account-status-card">
     
         {% if is_granted('ROLE_PREMIUM') and subscription %}
@@ -160,6 +208,22 @@
 
                 <div class="main-plans">
 
+                    <button type="button" class="subscription-card" data-plan="1 semaine - 5 €">
+
+                        <div class="plan-name">
+                            1 Semaine
+                        </div>
+
+                        <div class="plan-price">
+                            5€
+                        </div>
+
+                        <div class="plan-btn">
+                            Choisir
+                        </div>
+
+                    </button>
+
                     <button type="button" class="subscription-card" data-plan="1 mois - 15 €">
 
                         <div class="plan-name">
@@ -204,6 +268,26 @@
 
                     </button>
 
+                </div>
+
+                <div class="secondary-plans">
+
+                    <button type="button" class="subscription-card" data-plan="6 mois - 50 €">
+
+                        <div class="plan-name">
+                            6 Mois
+                        </div>
+
+                        <div class="plan-price">
+                            50€
+                        </div>
+
+                        <div class="plan-btn">
+                            Choisir
+                        </div>
+
+                    </button>
+
                     <button type="button" class="subscription-card" data-plan="1 an - 80 €">
 
                         <div class="plan-name">
@@ -216,42 +300,6 @@
 
                         <div class="plan-desc">
                             Une année complète d'accès Premium.
-                        </div>
-
-                        <div class="plan-btn">
-                            Choisir
-                        </div>
-
-                    </button>
-
-                </div>
-
-                <div class="secondary-plans">
-
-                    <button type="button" class="subscription-card" data-plan="1 semaine - 5 €">
-
-                        <div class="plan-name">
-                            1 Semaine
-                        </div>
-
-                        <div class="plan-price">
-                            5€
-                        </div>
-
-                        <div class="plan-btn">
-                            Choisir
-                        </div>
-
-                    </button>
-
-                    <button type="button" class="subscription-card" data-plan="6 mois - 50 €">
-
-                        <div class="plan-name">
-                            6 Mois
-                        </div>
-
-                        <div class="plan-price">
-                            50€
                         </div>
 
                         <div class="plan-btn">
